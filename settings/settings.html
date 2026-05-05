@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PageSage — Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Syne:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="page" id="page">
+    <header class="s-header">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <polygon points="12,2 22,7 22,17 12,22 2,17 2,7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <line x1="12" y1="2" x2="12" y2="22" stroke="currentColor" stroke-width="1.2" opacity="0.4"/>
+          <line x1="2" y1="7" x2="22" y2="17" stroke="currentColor" stroke-width="1.2" opacity="0.4"/>
+          <line x1="22" y1="7" x2="2" y2="17" stroke="currentColor" stroke-width="1.2" opacity="0.4"/>
+        </svg>
+        <span class="brand-name">PageSage</span>
+        <span class="brand-sub">/ Settings</span>
+      </div>
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </header>
+
+    <main class="s-main">
+      <!-- API Key Section -->
+      <section class="card" aria-labelledby="apiKeyHeading">
+        <h2 class="card-heading" id="apiKeyHeading">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+          </svg>
+          Gemini API Key
+        </h2>
+
+        <div class="info-box" role="note">
+          <strong>Free tier:</strong> Get a free API key at
+          <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" class="link">
+            aistudio.google.com/app/apikey
+          </a><br>
+          No credit card required. Free usage includes 15 req/min, 1500 req/day.
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="apiKeyInput">API Key</label>
+          <div class="input-row">
+            <input
+              class="field-input"
+              id="apiKeyInput"
+              type="password"
+              placeholder="AIza…"
+              autocomplete="off"
+              spellcheck="false"
+              aria-describedby="keyStatus"
+            >
+            <button class="vis-btn" id="toggleVisibility" aria-label="Show or hide API key" title="Toggle visibility">
+              <svg class="eye-open" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="eye-shut hidden-svg"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
+          <div class="status-row" id="keyStatus" aria-live="polite"></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="saveKeyBtn" tabindex="0">Save Key</button>
+          <button class="btn btn-ghost btn-danger" id="deleteKeyBtn" tabindex="0">Remove Key</button>
+        </div>
+      </section>
+
+      <!-- Cache Section -->
+      <section class="card" aria-labelledby="cacheHeading">
+        <h2 class="card-heading" id="cacheHeading">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+          </svg>
+          Summary Cache
+        </h2>
+        <p class="card-desc">Summaries are cached per URL for 30 minutes to prevent duplicate API calls. You can clear all cached data here.</p>
+        <div class="cache-stats" id="cacheStats" aria-live="polite">Loading cache info…</div>
+        <button class="btn btn-ghost btn-danger" id="clearCacheBtn" tabindex="0">Clear All Cache</button>
+      </section>
+
+      <!-- About Section -->
+      <section class="card" aria-labelledby="aboutHeading">
+        <h2 class="card-heading" id="aboutHeading">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          About PageSage
+        </h2>
+        <ul class="about-list">
+          <li><span class="ab-label">Version</span><span class="ab-val">2.0.0</span></li>
+          <li><span class="ab-label">AI Provider</span><span class="ab-val">Google Gemini 2.0 Flash (Free)</span></li>
+          <li><span class="ab-label">Manifest</span><span class="ab-val">V3</span></li>
+          <li><span class="ab-label">Key Storage</span><span class="ab-val">chrome.storage.sync (encrypted)</span></li>
+          <li><span class="ab-label">Data Sent</span><span class="ab-val">Page text only — never personal data</span></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PageSage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Syne:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="root" id="root" role="main">
+
+    <!-- ── Header ─────────────────────────────────────────────── -->
+    <header class="header" role="banner">
+      <div class="brand" aria-label="PageSage">
+        <svg class="brand-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <polygon points="12,2 22,7 22,17 12,22 2,17 2,7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+          <line x1="12" y1="2" x2="12" y2="22" stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
+          <line x1="2" y1="7" x2="22" y2="17" stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
+          <line x1="22" y1="7" x2="2" y2="17" stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
+        </svg>
+        <span class="brand-name">PageSage</span>
+      </div>
+      <div class="header-controls">
+        <button class="ctrl-btn" id="themeToggle" aria-label="Toggle light/dark mode" title="Toggle theme">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button class="ctrl-btn" id="settingsBtn" aria-label="Open settings" title="Settings">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ── Page Title Bar ──────────────────────────────────────── -->
+    <div class="page-bar" id="pageBar" aria-live="polite">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </svg>
+      <span class="page-title" id="pageTitle">Detecting page…</span>
+    </div>
+
+    <!-- ── State: No API Key ───────────────────────────────────── -->
+    <div class="pane pane-nokey hidden" id="paneNoKey" role="alert">
+      <div class="nokey-visual" aria-hidden="true">
+        <div class="nokey-ring"></div>
+        <span class="nokey-emoji">🔑</span>
+      </div>
+      <h2 class="pane-heading">API Key Required</h2>
+      <p class="pane-sub">Get your <strong>free</strong> Gemini API key at<br><span class="link-text">aistudio.google.com/app/apikey</span></p>
+      <button class="btn btn-primary" id="openSettingsFromNoKey" tabindex="0">
+        Open Settings
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+
+    <!-- ── State: Idle ─────────────────────────────────────────── -->
+    <div class="pane pane-idle" id="paneIdle">
+      <div class="idle-orb" aria-hidden="true">
+        <div class="orb-ring orb-ring--1"></div>
+        <div class="orb-ring orb-ring--2"></div>
+        <div class="orb-ring orb-ring--3"></div>
+        <svg class="orb-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+      </div>
+      <button class="btn btn-primary btn-hero" id="summarizeBtn" tabindex="0" aria-label="Summarize this page with AI">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        Summarize Page
+      </button>
+      <p class="idle-hint">Press <kbd>Enter</kbd> to analyze</p>
+    </div>
+
+    <!-- ── State: Loading ─────────────────────────────────────── -->
+    <div class="pane pane-loading hidden" id="paneLoading" role="status" aria-live="polite" aria-label="Summarizing page">
+      <div class="loader-wrap" aria-hidden="true">
+        <div class="spinner">
+          <div class="spinner-arc spinner-arc--1"></div>
+          <div class="spinner-arc spinner-arc--2"></div>
+          <div class="spinner-dot"></div>
+        </div>
+      </div>
+      <p class="loading-label" id="loadingLabel">Reading page content…</p>
+      <div class="step-trail" aria-hidden="true">
+        <div class="step-item" id="stepRead">
+          <span class="step-pip"></span><span class="step-txt">Extract content</span>
+        </div>
+        <div class="step-item" id="stepSend">
+          <span class="step-pip"></span><span class="step-txt">Send to AI</span>
+        </div>
+        <div class="step-item" id="stepGen">
+          <span class="step-pip"></span><span class="step-txt">Generate summary</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── State: Error ───────────────────────────────────────── -->
+    <div class="pane pane-error hidden" id="paneError" role="alert">
+      <div class="error-badge" aria-hidden="true">!</div>
+      <h2 class="error-title" id="errorTitle">Something went wrong</h2>
+      <p class="error-body" id="errorBody"></p>
+      <div class="error-btns">
+        <button class="btn btn-primary" id="retryBtn" tabindex="0">Retry</button>
+        <button class="btn btn-ghost" id="errorSettingsBtn" tabindex="0">Settings</button>
+      </div>
+    </div>
+
+    <!-- ── State: Summary ─────────────────────────────────────── -->
+    <div class="pane pane-summary hidden" id="paneSummary">
+
+      <!-- Meta strip -->
+      <div class="meta-row" aria-label="Page metadata">
+        <span class="tag" id="metaTopic" aria-label="Topic"></span>
+        <span class="meta-chip" id="metaTime" aria-label="Reading time">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </span>
+        <span class="meta-chip" id="metaWords" aria-label="Word count">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </span>
+        <span class="cache-chip hidden" id="cacheBadge" aria-label="Loaded from cache">⚡ cached</span>
+      </div>
+
+      <!-- Scrollable content area -->
+      <div class="summary-scroll" role="region" aria-label="Summary content" tabindex="0">
+
+        <section aria-labelledby="summaryHeading">
+          <h2 class="section-head" id="summaryHeading">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            Summary
+          </h2>
+          <ul class="bullet-list" id="summaryList" role="list" aria-label="Page summary"></ul>
+        </section>
+
+        <section aria-labelledby="insightsHeading">
+          <h2 class="section-head" id="insightsHeading">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Key Insights
+          </h2>
+          <ul class="insight-list" id="insightsList" role="list" aria-label="Key insights"></ul>
+        </section>
+
+      </div>
+
+      <!-- Action bar -->
+      <div class="action-bar" role="toolbar" aria-label="Summary actions">
+        <button class="act-btn act-btn--accent" id="highlightBtn"
+          aria-label="Highlight key phrases on page" aria-pressed="false" tabindex="0"
+          title="Highlight key phrases on the page">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+          <span>Highlight</span>
+        </button>
+        <button class="act-btn" id="copyBtn"
+          aria-label="Copy summary to clipboard" tabindex="0"
+          title="Copy summary">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span id="copyLabel">Copy</span>
+        </button>
+        <button class="act-btn" id="refreshBtn"
+          aria-label="Re-summarize this page" tabindex="0"
+          title="Re-fetch summary">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+          <span>Refresh</span>
+        </button>
+        <button class="act-btn" id="clearBtn"
+          aria-label="Clear summary and reset" tabindex="0"
+          title="Reset">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6l-1 14H6L5 6"/>
+            <path d="M10 11v6"/><path d="M14 11v6"/>
+            <path d="M9 6V4h6v2"/>
+          </svg>
+          <span>Clear</span>
+        </button>
+      </div>
+
+    </div>
+
+  </div><!-- /.root -->
+
+  <script src="popup.js"></script>
+</body>
+</html>
